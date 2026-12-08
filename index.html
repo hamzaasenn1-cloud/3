@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MORPH COMMONS — a plaza that reshapes itself</title>
+<meta name="description" content="Parametric proto-twin as a utopian WebXR plaza: 800 hexagonal pins rise into seats, tables, terraces and shade according to people, sun and an energy budget.">
+<meta name="theme-color" content="#0A1818">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%230A1818%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2214%22 fill=%22%233FD0B6%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/core.css?v=1">
+<style>:root{--amb:#3FD0B6;--navy:#0A1818} #intro{background:radial-gradient(120% 90% at 80% 0%,rgba(63,208,182,.18),transparent 60%),linear-gradient(180deg,rgba(14,19,29,.45),rgba(14,19,29,.96) 62%)} #intro .meta b{border-bottom-color:#3FD0B6} </style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body data-mode="model">
+<canvas id="c"></canvas>
+<section id="intro">
+  <div class="in">
+    <div class="meta">Experimental Workshop · Assignment 02 · Parametric Proto-Twin<br>Sense → Remember → Decide → Respond → Explain, at city scale · <b>Hamza Şen</b></div>
+    <h1>MORPH COMMONS<em>.</em></h1>
+    <p class="sub">Morphing plaza · model 1:70 · walk 1:1</p>
+    <p class="lead">A city square made of 800 hexagonal pins. Place a few, a medium group or many people anywhere: seats and a table rise around them, larger groups get terraces, and in the sun columns lift a shade roof towards the sun. Everything is paid for from a solar battery, and the plaza remembers where people gathered.</p>
+    <div class="go">
+      <button class="big vr-only" id="b-vr" hidden><b>Enter VR</b><small>Meta Quest 3 · hand tracking</small></button>
+      <button class="big" id="b-start-hands"><b>Start · webcam hands</b><small>desktop · pinch, palm, fist</small></button>
+      <button class="big ghost" id="b-start-mouse"><b>Start · mouse &amp; keyboard</b><small>click · drag · WASD</small></button>
+    </div>
+    <div class="go small">
+      <button class="pill" id="b-mic0">🎙 Enable microphone (optional)</button>
+      <span id="vr-status">Checking for a VR headset…</span>
+    </div>
+    <div class="cols"><div><span>01</span><b>Sense</b>load cell in every pin · the sun · the battery</div><div><span>02</span><b>Remember</b>traces of gatherings become benches (memory τ)</div><div><span>03</span><b>Decide</b>idle · active · intensive · recovery</div><div><span>04</span><b>Respond</b>seats 0.45 · tables 0.75 · terraces · shade columns</div></div>
+    <p class="fine">A proto-twin, not yet a digital twin: people, sun and loads are simulated; each pin stands for a linear actuator with a load cell and a PV cap. Quest 3: open this page in Meta Quest Browser (enable the microphone first if you want to use it), then press <i>Enter VR</i>; hands: Settings → Movement tracking → Hand tracking. Camera and microphone are analysed on this device only — nothing is recorded or uploaded.</p>
+  </div>
+</section>
+<div id="hud">
+  <div id="tl"><div id="mode">MODEL · 1:70</div><div id="where"></div><div id="mic"><span>VOICE</span><i><em id="micbar"></em></i><b id="micdb">—</b></div></div>
+  <div id="live"></div>
+  <nav id="ctrl">
+    <button data-act="map"><b>Walk 1:1</b><small>M</small></button>
+    <button data-act="few"><b>+ Few</b><small>T · 2 people</small></button>
+    <button data-act="medium"><b>+ Medium</b><small>Y · 5</small></button>
+    <button data-act="many"><b>+ Many</b><small>U · 10</small></button>
+    <button data-act="clear"><b>Clear</b><small>C</small></button>
+    <button data-act="balanced"><b>Balanced</b><small>1</small></button>
+    <button data-act="extreme"><b>Extreme</b><small>2</small></button>
+    <button data-act="failure"><b>Failure</b><small>3</small></button>
+    <button data-act="sun"><b>Sun</b><small>K · time</small></button>
+    <button data-act="voice"><b>Hold: voice</b><small>V</small></button>
+    <button data-act="mic"><b>Mic</b><small>level only</small></button>
+    <button data-act="hands"><b>Webcam hands</b><small>MediaPipe</small></button>
+    <button data-act="guide"><b>Guide voice</b><small>narration</small></button>
+    <button data-act="vr" class="vr-only" hidden><b>Enter VR</b><small>Quest</small></button>
+    <button data-act="help"><b>?</b><small>H</small></button>
+  </nav>
+  <div id="camwrap"><canvas id="prev" width="224" height="168"></canvas><video id="vid" playsinline muted></video><div id="gest">—</div>
+    <ul><li><b>Pinch</b> click · enter</li><li><b>Pinch + move</b> look</li><li><b>Open palm</b> walk / steer</li><li><b>Fist 1 s</b> model ↔ walk</li></ul></div>
+  <div id="cursor"><i></i></div>
+  <div id="toast"></div>
+</div>
+<div id="help"><div class="card">
+  <button data-close class="x">×</button>
+  <h3>MORPH COMMONS — how to explore</h3>
+  <div class="hg">
+    <div><h4>The idea</h4><p>The proto-twin brief asks for the parametric behaviour of a buildable system before it exists: constants, variables, parameters, thresholds, constraints; balanced, extreme and failure scenarios; a possibility space; a revision. Morph Commons applies this to public space. The ground itself is the system. Occupancy and sun are the variables. Density, response and memory are the parameters. 10 and 30 people are the thresholds. Energy (below 25 % forces recovery), capacity (50 people) and pin travel are the constraints.</p></div>
+    <div><h4>Try</h4><p>Place a <b>Few</b> group and a <b>Many</b> group (keys T and U, then click the plaza). Change the <b>Sun</b> and watch the shade roof move to the other side. Stand still for 3 s: a seat rises beside you. Run <b>Balanced / Extreme / Failure</b> at the control twin. Raise <b>Memory</b>, clear the people, and see which benches stay. Change <b>Density</b> and <b>Response</b> (or Randomize) for different plazas from the same rule.</p></div>
+    <div><h4>Mouse &amp; keyboard</h4><p><b>Click</b> the model to step in at 1:1 · <b>drag</b> to look · <b>WASD / arrows</b> walk · <b>Shift</b> run · <b>click the floor</b> to teleport · <b>wheel</b> zoom the model · <b>M</b> model ↔ walk · <b>V</b> hold = your voice · <b>F</b> fullscreen · <b>T / Y / U</b> place few / medium / many · <b>C</b> clear · <b>1 / 2 / 3</b> balanced / extreme / failure · <b>K</b> time of day · <b>N / B / J</b> density / response / memory +</p></div>
+    <div><h4>Webcam hands · Quest 3</h4><p><b>Webcam:</b> pinch = click, pinch + move = look, open palm = walk and steer, fist for 1 s = model ↔ walk. <b>Quest:</b> point and pinch (or trigger) to press, teleport and step in; <b>left palm up</b> = menu; choose Few / Medium / Many in the palm menu and pinch the plaza to place people; controllers: left stick move, right stick snap-turn, <b>A</b> hold = voice, <b>B/Y</b> model ↔ walk.</p></div>
+  </div>
+  <p class="fine">Built for the Experimental Workshop brief “Parametric Proto-Twin” (Sense, Remember, Decide, Respond, Explain; states and thresholds; balanced / extreme / failure). Values are illustrative. Static site: three.js (CDN), MediaPipe Tasks Vision (CDN), WebXR. No backend.</p>
+</div></div>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
